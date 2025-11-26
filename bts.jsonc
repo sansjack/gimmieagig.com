@@ -4,11 +4,11 @@
 {
   "$schema": "https://r2.better-t-stack.dev/schema.json",
   "version": "3.6.4",
-  "createdAt": "2025-11-26T20:30:52.401Z",
-  "database": "none",
-  "orm": "none",
-  "backend": "none",
-  "runtime": "none",
+  "createdAt": "2025-11-26T20:40:35.578Z",
+  "database": "postgres",
+  "orm": "drizzle",
+  "backend": "hono",
+  "runtime": "bun",
   "frontend": [
     "svelte"
   ],
@@ -17,10 +17,10 @@
     "turborepo"
   ],
   "examples": [],
-  "auth": "none",
+  "auth": "better-auth",
   "packageManager": "bun",
-  "dbSetup": "none",
-  "api": "none",
+  "dbSetup": "docker",
+  "api": "orpc",
   "webDeploy": "none",
   "serverDeploy": "none"
 }

@@ -1,7 +1,9 @@
 <script lang="ts">
 
+	import UserMenu from './UserMenu.svelte';
     const links = [
         { to: "/", label: "Home" },
+        { to: "/dashboard", label: "Dashboard" },
     ];
 
 </script>
@@ -19,6 +21,7 @@
 			{/each}
 		</nav>
 		<div class="flex items-center gap-2">
+            <UserMenu />
 		</div>
 	</div>
 	<hr class="border-neutral-800" />
