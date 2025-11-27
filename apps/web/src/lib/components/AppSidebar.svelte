@@ -1,12 +1,31 @@
 <script lang="ts">
     import * as Sidebar from "$lib/components/ui/sidebar/index.js";
-    import { Home, Briefcase, Search, Settings, LogOut } from "@lucide/svelte";
+    import {
+        Home,
+        Briefcase,
+        Search,
+        Settings,
+        LogOut,
+        Palette,
+        UserPlus,
+        Pin,
+    } from "@lucide/svelte";
+
+    import * as Avatar from "$lib/components/ui/avatar/index.js";
+    import * as Menubar from "$lib/components/ui/menubar/index.js";
+    import Button from "./ui/button/button.svelte";
+    import * as ButtonGroup from "$lib/components/ui/button-group/index.js";
 
     const menuItems = [
         {
             title: "Home",
             url: "/",
             icon: Home,
+        },
+        {
+            title: "Portfolio",
+            url: "/portfolio",
+            icon: Palette,
         },
         {
             title: "Find Gigs",
@@ -19,10 +38,51 @@
             icon: Search,
         },
     ];
+
+    let currentMode = $state("hunting");
+
+    const onModeChange = (mode: string) => {
+        currentMode = mode;
+        //global state for this later on
+    };
 </script>
 
-<Sidebar.Root variant="floating" collapsible="icon" class="">
-    <Sidebar.Header class="border-b border-sidebar-border/50 py-4">
+<Sidebar.Root
+    variant="floating"
+    collapsible="icon"
+    class={currentMode === "hiring"
+        ? "bg-gradient-to-br from-green-50/50 via-green-50/30 to-green-100/20 !border-green-200  transition-all duration-300"
+        : "bg-gradient-to-br from-blue-50/50 via-blue-50/30 to-blue-100/20 !border-blue-200 transition-all duration-300"}
+>
+    <Sidebar.Header class="border-b  border-sidebar-border/50 py-4">
+        <div class="flex items-center justify-center">
+            <ButtonGroup.Root orientation="horizontal">
+                <Button
+                    onclick={() => onModeChange("hunting")}
+                    class={[
+                        "text-sm",
+                        {
+                            "bg-blue-200 hover:bg-blue-200":
+                                currentMode === "hunting",
+                        },
+                    ]}
+                    variant="outline"
+                    size="sm"><Search />Hunting</Button
+                >
+                <Button
+                    onclick={() => onModeChange("hiring")}
+                    class={[
+                        "text-sm",
+                        {
+                            "bg-green-200 hover:bg-green-200":
+                                currentMode === "hiring",
+                        },
+                    ]}
+                    variant="outline"
+                    size="sm"><UserPlus /> Hiring</Button
+                >
+            </ButtonGroup.Root>
+        </div>
         <Sidebar.Menu>
             <Sidebar.MenuItem>
                 <Sidebar.MenuButton
@@ -34,17 +94,23 @@
                             <div
                                 class="flex aspect-square size-8 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 text-sidebar-primary-foreground shadow-md"
                             >
-                                <Briefcase class="size-4" />
+                                <Avatar.Root>
+                                    <Avatar.Image
+                                        src="https://github.com/sansjack.png"
+                                        alt="@sansjack"
+                                    />
+                                    <Avatar.Fallback>CN</Avatar.Fallback>
+                                </Avatar.Root>
                             </div>
                             <div
                                 class="grid flex-1 text-left text-sm leading-tight"
                             >
                                 <span class="truncate font-semibold"
-                                    >GimmieAGig</span
+                                    >Jack Sansom</span
                                 >
                                 <span
-                                    class="truncate text-xs text-sidebar-foreground/70"
-                                    >Find your next gig</span
+                                    class="flex flex-row truncate text-xs text-sidebar-foreground/70 items-center gap-0.5"
+                                    >United Kingdom</span
                                 >
                             </div>
                         </a>
