@@ -2,7 +2,6 @@
     import { QueryClientProvider } from "@tanstack/svelte-query";
     import { SvelteQueryDevtools } from "@tanstack/svelte-query-devtools";
     import { queryClient } from "$lib/orpc";
-    import Header from "$lib/components/Header.svelte";
     import AppSidebar from "$lib/components/AppSidebar.svelte";
     import * as Sidebar from "$lib/components/ui/sidebar/index.js";
     import { Briefcase } from "@lucide/svelte";

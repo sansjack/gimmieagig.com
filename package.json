@@ -40,9 +40,9 @@
     "zod": "^4.1.11"
   },
   "devDependencies": {
-    "turbo": "^2.5.4",
     "@biomejs/biome": "^2.2.0",
-    "@types/bun": "^1.2.6"
+    "@types/bun": "^1.2.6",
+    "turbo": "^2.5.4"
   },
   "packageManager": "bun@1.2.18"
 }

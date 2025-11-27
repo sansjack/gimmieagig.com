@@ -8,19 +8,28 @@
         LogOut,
         Palette,
         UserPlus,
+        MessageCircle,
         Pin,
     } from "@lucide/svelte";
-
+    import { type AppMode, appMode } from "$lib/state/appmode.svelte";
     import * as Avatar from "$lib/components/ui/avatar/index.js";
     import * as Menubar from "$lib/components/ui/menubar/index.js";
     import Button from "./ui/button/button.svelte";
     import * as ButtonGroup from "$lib/components/ui/button-group/index.js";
+    import { flip } from "svelte/animate";
+    import { fade, fly } from "svelte/transition";
+    import { page } from "$app/state";
 
-    const menuItems = [
+    const huntingItems = [
         {
             title: "Home",
-            url: "/",
+            url: "/home",
             icon: Home,
+        },
+        {
+            title: "My Gigs",
+            url: "/my-gigs",
+            icon: Pin,
         },
         {
             title: "Portfolio",
@@ -28,9 +37,9 @@
             icon: Palette,
         },
         {
-            title: "Find Gigs",
-            url: "/gigs",
-            icon: Briefcase,
+            title: "Messages",
+            url: "/messages",
+            icon: MessageCircle,
         },
         {
             title: "Search",
@@ -39,18 +48,49 @@
         },
     ];
 
-    let currentMode = $state("hunting");
+    const hiringItems = [
+        {
+            title: "Home",
+            url: "/home",
+            icon: Home,
+        },
+        {
+            title: "Create A Gig",
+            url: "/create-gig",
+            icon: Briefcase,
+        },
+        {
+            title: "Profile",
+            url: "/profile",
+            icon: Palette,
+        },
+        {
+            title: "Messages",
+            url: "/messages",
+            icon: MessageCircle,
+        },
+        {
+            title: "Search",
+            url: "/search",
+            icon: Search,
+        },
+    ];
 
-    const onModeChange = (mode: string) => {
-        currentMode = mode;
-        //global state for this later on
+    let menuItems = $derived(appMode.isHunting() ? huntingItems : hiringItems);
+
+    const onModeChange = (mode: AppMode) => {
+        appMode.setMode(mode);
+    };
+
+    const isCurrentRoute = (url: string) => {
+        return page.url.pathname === url;
     };
 </script>
 
 <Sidebar.Root
     variant="floating"
     collapsible="icon"
-    class={currentMode === "hiring"
+    class={appMode.mode === "hiring"
         ? "bg-gradient-to-br from-green-50/50 via-green-50/30 to-green-100/20 !border-green-200  transition-all duration-300"
         : "bg-gradient-to-br from-blue-50/50 via-blue-50/30 to-blue-100/20 !border-blue-200 transition-all duration-300"}
 >
@@ -63,7 +103,7 @@
                         "text-sm",
                         {
                             "bg-blue-200 hover:bg-blue-200":
-                                currentMode === "hunting",
+                                appMode.getMode() === "hunting",
                         },
                     ]}
                     variant="outline"
@@ -75,7 +115,7 @@
                         "text-sm",
                         {
                             "bg-green-200 hover:bg-green-200":
-                                currentMode === "hiring",
+                                appMode.mode === "hiring",
                         },
                     ]}
                     variant="outline"
@@ -90,7 +130,7 @@
                     class="data-[state=open]:bg-sidebar-accent"
                 >
                     {#snippet child({ props })}
-                        <a href="/" {...props}>
+                        <a href="/account" {...props}>
                             <div
                                 class="flex aspect-square size-8 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-pink-500 text-sidebar-primary-foreground shadow-md"
                             >
@@ -124,21 +164,40 @@
         <Sidebar.Group>
             <Sidebar.GroupContent>
                 <Sidebar.Menu>
-                    {#each menuItems as item (item.title)}
-                        <Sidebar.MenuItem>
-                            <Sidebar.MenuButton
-                                class="rounded-2xl transition-all duration-200 hover:scale-[1.02] data-[active=true]:bg-sidebar-accent data-[active=true]:shadow-sm"
-                            >
-                                {#snippet child({ props })}
-                                    <a href={item.url} {...props}>
-                                        <item.icon class="size-5" />
-                                        <span class="font-medium"
-                                            >{item.title}</span
-                                        >
-                                    </a>
-                                {/snippet}
-                            </Sidebar.MenuButton>
-                        </Sidebar.MenuItem>
+                    {#each menuItems as item, i (item.url)}
+                        <div
+                            in:fly={{ x: -20, duration: 300, delay: i * 100 }}
+                            out:fly={{ x: 20, duration: 1 }}
+                            animate:flip={{ duration: 1000 }}
+                        >
+                            <Sidebar.MenuItem>
+                                <Sidebar.MenuButton
+                                    class={[
+                                        "rounded-2xl transition-all duration-200 hover:scale-[1.02] data-[active=true]:bg-sidebar-accent data-[active=true]:shadow-sm",
+                                        // Add a theme based on app mode
+                                        {
+                                            "bg-green-200/50 hover:bg-green-200/50":
+                                                isCurrentRoute(item.url) &&
+                                                appMode.mode === "hiring",
+                                        },
+                                        {
+                                            "bg-blue-200/50 hover:bg-blue-200/50":
+                                                isCurrentRoute(item.url) &&
+                                                appMode.mode === "hunting",
+                                        },
+                                    ]}
+                                >
+                                    {#snippet child({ props })}
+                                        <a href={item.url} {...props}>
+                                            <item.icon class="size-5" />
+                                            <span class="font-medium"
+                                                >{item.title}</span
+                                            >
+                                        </a>
+                                    {/snippet}
+                                </Sidebar.MenuButton>
+                            </Sidebar.MenuItem>
+                        </div>
                     {/each}
                 </Sidebar.Menu>
             </Sidebar.GroupContent>
